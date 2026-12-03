@@ -106,7 +106,7 @@ wait_port() {
   local message="$3"
 
   for _ in $(seq 1 "$seconds"); do
-    if ss -ltn | grep -q "$pattern"; then
+    if grep -q "$pattern" < <(ss -ltn); then
       return 0
     fi
     sleep 1
