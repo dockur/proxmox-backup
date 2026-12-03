@@ -40,7 +40,7 @@ services:
       SSH_ENABLE: "${SSH_ENABLE:-N}"
     ports:
       - 8007:8007
-      - "${SSH_PORT:-2223}:22"
+      - "${PBS_SSH_PORT:-2223}:22"
     tmpfs:
       - /run
     volumes:
@@ -105,7 +105,7 @@ docker run -it --rm --name pbs --hostname pbs -e "PASSWORD=root" -e "TZ=America/
 
   Compose reads `.env` automatically. The compose snippet above already includes the SSH mount; if you copied an older snippet, add it from `compose.yml`.
 
-  - `SSH_PORT` changes only the published host port (default `2223`); `sshd` listens on `22` inside the container.
+  - `PBS_SSH_PORT` changes only the published host port (default `2223`); `sshd` listens on `22` inside the container.
   - `SSH_AUTHORIZED_KEY` is the host path to the public key or `authorized_keys` file `sshd` trusts.
   - The key is mounted read-only under `/run/ssh-imports` (`0700 root:root`) and merged into `/root/.ssh/authorized_keys`; existing keys are preserved and the mounted source is never modified.
   - SSH is key-only; password authentication is disabled.

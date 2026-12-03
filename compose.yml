@@ -9,7 +9,7 @@ services:
       SSH_ENABLE: "${SSH_ENABLE:-N}"
     ports:
       - 8007:8007
-      - "${SSH_PORT:-2223}:22"
+      - "${PBS_SSH_PORT:-2223}:22"
     tmpfs:
       - /run
     volumes:
