@@ -5,7 +5,7 @@ services:
     image: dockurr/proxmox-backup
     environment:
       TZ: "UTC"
-      PASSWORD: "root"
+      PASSWORD: "${PBS_PASSWORD:-root}"
     ports:
       - 8007:8007
     tmpfs:

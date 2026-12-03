@@ -36,7 +36,7 @@ services:
     image: dockurr/proxmox-backup
     environment:
       TZ: "UTC"
-      PASSWORD: "root"
+      PASSWORD: "${PBS_PASSWORD:-root}"
     ports:
       - 8007:8007
     tmpfs:
@@ -51,7 +51,7 @@ services:
 ##### Docker CLI:
 
 ```bash
-docker run -it --rm --name pbs --hostname pbs -e "PASSWORD=root" -e "TZ=America/New_York" -p 8007:8007 --tmpfs /run -v "${PWD:-.}/config:/etc/proxmox-backup" -v "${PWD:-.}/data:/var/lib/proxmox-backup" --stop-timeout 120 docker.io/dockurr/proxmox-backup
+docker run -it --rm --name pbs --hostname pbs -e "PASSWORD=${PBS_PASSWORD:-root}" -e "TZ=America/New_York" -p 8007:8007 --tmpfs /run -v "${PWD:-.}/config:/etc/proxmox-backup" -v "${PWD:-.}/data:/var/lib/proxmox-backup" --stop-timeout 120 docker.io/dockurr/proxmox-backup
 ```
 
 ##### GitHub Codespaces:
@@ -72,7 +72,7 @@ docker run -it --rm --name pbs --hostname pbs -e "PASSWORD=root" -e "TZ=America/
   
   - Start the container and connect to [port 8007](http://127.0.0.1:8007/) using your web browser.
 
-  - Login using the username `root` and the password you specified in the `PASSWORD` environment variable.
+  - Login using the username `root` and the password you set in `PBS_PASSWORD` (defaults to `root`).
   
   Enjoy your time with your brand new Proxmox Backup Server, and don't forget to star this repo!
 
