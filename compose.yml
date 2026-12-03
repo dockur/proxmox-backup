@@ -6,12 +6,20 @@ services:
     environment:
       TZ: "UTC"
       PASSWORD: "root"
+      SSH_ENABLE: "${SSH_ENABLE:-N}"
     ports:
       - 8007:8007
+      - "${SSH_PORT:-2223}:22"
     tmpfs:
       - /run
     volumes:
       - ./config:/etc/proxmox-backup
       - ./data:/var/lib/proxmox-backup
+      - type: bind
+        source: "${SSH_AUTHORIZED_KEY:-/dev/null}"
+        target: /run/ssh-imports/authorized_keys.in
+        read_only: true
+        bind:
+          create_host_path: false
     restart: always
     stop_grace_period: 2m

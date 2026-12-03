@@ -50,6 +50,7 @@ apt-get install -y --no-install-recommends \
   btrfs-progs \
   iputils-ping \
   netcat-openbsd \
+  openssh-server \
   ca-certificates \
   isc-dhcp-client
 
@@ -174,6 +175,17 @@ sed -i '/.*imklog.*/d' /etc/rsyslog.conf && \
 # Store version number
 echo "$VERSION_ARG" > /etc/version
 
+# Remove build-time SSH host keys and keep SSH key-only.
+rm -f /etc/ssh/ssh_host_*
+mkdir -p /etc/ssh/sshd_config.d
+printf '%s\n' \
+  'PermitRootLogin prohibit-password' \
+  'PasswordAuthentication no' \
+  'KbdInteractiveAuthentication no' \
+  'PermitEmptyPasswords no' \
+  'PubkeyAuthentication yes' \
+  > /etc/ssh/sshd_config.d/00-proxmox-docker.conf
+
 # Remove stub
 rm /usr/local/sbin/systemctl
 
@@ -188,6 +200,7 @@ COPY --chmod=755 ./src /usr/local/bin/
 ENV PASSWORD="root"
 
 EXPOSE 8007
+EXPOSE 22
 
 VOLUME /etc/proxmox-backup
 VOLUME /var/lib/proxmox-backup
