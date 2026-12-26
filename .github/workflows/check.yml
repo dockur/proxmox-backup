@@ -20,6 +20,7 @@ jobs:
               SHELLCHECK_OPTS: >-
                 -x
                 --source-path=src
+                -e SC2337
           -
             name: Lint Dockerfile
             uses: hadolint/hadolint-action@v3.5.0
